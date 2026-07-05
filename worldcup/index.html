@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Чемпионат мира 2026 — группы, матчи, статистика, сетка плей-офф</title>
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#12141a">
+<link rel="stylesheet" href="../nav.css?v=2">
+<link rel="stylesheet" href="styles.css?v=10">
+<script src="../theme.js?v=2"></script>
+<script src="../pwa.js?v=2"></script>
+</head>
+<body>
+
+<nav class="hub-nav">
+  <div class="hub-nav-links">
+    <a href="../index.html" class="hub-nav-link">🏠 Главная</a>
+    <a href="../quiz/index.html" class="hub-nav-link">🎯 Квизы</a>
+    <a href="../tables/index.html" class="hub-nav-link">📊 Таблицы</a>
+    <a href="index.html" class="hub-nav-link active">🏆 ЧМ-2026</a>
+    <a href="../transfers/index.html" class="hub-nav-link">💰 Трансферы</a>
+  </div>
+  <button id="themeToggle" class="theme-toggle-btn" aria-label="Переключить тему" type="button">🌙</button>
+</nav>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">🏆 <span>Чемпионат мира 2026</span></div>
+    <div class="updated" id="stageLabel"></div>
+  </div>
+</header>
+
+<main>
+  <div class="info-banner" id="infoBanner"></div>
+
+  <div class="section-toggle" id="sectionToggle">
+    <button class="section-btn active" data-section="groups">Группы</button>
+    <button class="section-btn" data-section="playoff">Плей-офф</button>
+    <button class="section-btn" data-section="scorers">Бомбардиры</button>
+    <button class="section-btn" data-section="predictions">Прогнозы</button>
+  </div>
+
+  <!-- ГРУППЫ -->
+  <section id="groupsSection" class="wc-section">
+    <div class="layout">
+      <aside class="group-list" id="groupList"></aside>
+      <div class="group-content">
+        <div class="table-wrap">
+          <table class="standings-table">
+            <thead>
+              <tr>
+                <th class="col-pos">#</th>
+                <th class="col-team">Команда</th>
+                <th>И</th><th>В</th><th>Н</th><th>П</th>
+                <th>ГЗ</th><th>ГП</th><th>+/-</th>
+                <th class="col-pts">Очки</th>
+              </tr>
+            </thead>
+            <tbody id="groupBody"></tbody>
+          </table>
+        </div>
+        <div class="matches-box" id="groupMatches"></div>
+      </div>
+    </div>
+    <div class="third-place-box" id="thirdPlaceBox"></div>
+  </section>
+
+  <!-- ПЛЕЙ-ОФФ -->
+  <section id="playoffSection" class="wc-section" hidden>
+    <h2 class="block-title">1/16 финала</h2>
+    <div class="bracket-list" id="ro32List"></div>
+    <h2 class="block-title">1/8 финала (расписание)</h2>
+    <div class="bracket-list" id="ro16List"></div>
+    <p class="note-text">Часть результатов 1/16 финала на момент сборки сайта ещё не отражена в открытых источниках — такие матчи помечены как «уточняется».</p>
+  </section>
+
+  <!-- БОМБАРДИРЫ -->
+  <section id="scorersSection" class="wc-section" hidden>
+    <div class="table-wrap">
+      <table class="standings-table">
+        <thead>
+          <tr><th class="col-pos">#</th><th class="col-team">Игрок</th><th>Сборная</th><th class="col-pts">Голы</th></tr>
+        </thead>
+        <tbody id="scorersBody"></tbody>
+      </table>
+    </div>
+    <p class="note-text">Список неполный: подтверждённые голы группового этапа и первых матчей плей-офф. Будет обновляться.</p>
+  </section>
+
+  <!-- ПРОГНОЗЫ -->
+  <section id="predictionsSection" class="wc-section" hidden>
+    <p class="note-text" style="margin-top:0">Заполни свою сетку плей-офф, начиная с 1/8 финала — выбери победителя в каждой паре, и следующий раунд соберётся автоматически. Прогноз сохраняется в этом браузере.</p>
+    <div class="bracket-columns" id="bracketColumns"></div>
+    <button class="section-btn" id="resetBracketBtn" type="button" style="margin-top:16px">Сбросить прогноз</button>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Данные: Wikipedia · снимок на начало июля 2026, часть данных плей-офф уточняется</p>
+</footer>
+
+<script src="data.js?v=4"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>

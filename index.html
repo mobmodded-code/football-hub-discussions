@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Футбольный хаб — квизы и турнирные таблицы</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#12141a">
+<link rel="stylesheet" href="nav.css?v=2">
+<script src="theme.js?v=2"></script>
+<script src="pwa.js?v=2"></script>
+<style>
+  :root {
+    --bg1: #f4f8fc; --bg2: #eaf1fa;
+    --text: #14213d; --text-soft: #5b6b82;
+    --card-bg: #ffffff; --card-border: #dfe6ee; --card-hover: #f4f8fc;
+    --shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
+    --search-bg: linear-gradient(160deg, #ffffff 0%, #eef3fb 100%);
+  }
+  html[data-theme="dark"] {
+    --bg1: #101826; --bg2: #1b2a3f;
+    --text: #ffffff; --text-soft: #b7c3d6;
+    --card-bg: #1b2536; --card-border: rgba(255,255,255,0.1); --card-hover: rgba(255,255,255,0.1);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --search-bg: linear-gradient(160deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.06) 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background .2s ease, color .2s ease;
+  }
+  .pitch-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 40px, transparent 40px, transparent 80px),
+      linear-gradient(135deg, #1e8f4e 0%, #0b2545 100%);
+    padding: 56px 24px 64px;
+    text-align: center;
+  }
+  .pitch-hero::before, .pitch-hero::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 130px;
+    height: 130px;
+    background: url("ball-outline.svg") center / contain no-repeat;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .pitch-hero::before { left: 40px; }
+  .pitch-hero::after { right: 40px; }
+  .pitch-hero h1 { color: #ffffff; text-shadow: 0 2px 12px rgba(0,0,0,0.25); }
+  .pitch-hero > p { color: rgba(255,255,255,0.88); }
+  .pitch-hero .home-search input {
+    background: rgba(255,255,255,0.14);
+    border-color: rgba(255,255,255,0.3);
+    color: #ffffff;
+  }
+  .pitch-hero .home-search input::placeholder { color: rgba(255,255,255,0.7); }
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    text-align: center;
+  }
+  h1 { font-size: clamp(26px, 5vw, 40px); margin: 0 0 12px; font-weight: 800; }
+  .pitch-hero > p { font-size: 16px; max-width: 560px; margin: 0 auto 24px; line-height: 1.5; }
+  .home-search {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .home-search input {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: var(--search-bg);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+  }
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    max-width: 720px;
+    margin: -34px auto 44px;
+    position: relative;
+    z-index: 2;
+  }
+  .stat-box {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 16px 6px;
+    box-shadow: var(--shadow);
+  }
+  .stat-box b { display: block; font-size: clamp(20px, 4vw, 28px); font-weight: 900; }
+  .stat-box span { font-size: 11.5px; color: var(--text-soft); }
+  .home-search-results {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    text-align: left;
+    max-height: 340px;
+    overflow-y: auto;
+    z-index: 20;
+  }
+  .home-search-results:empty { display: none; }
+  .home-search-item {
+    display: block;
+    padding: 10px 16px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13.5px;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .home-search-item:last-child { border-bottom: none; }
+  .home-search-item:hover { background: var(--card-hover); }
+  .home-search-item .hs-cat { color: var(--text-soft); font-size: 11.5px; }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--card-bg) 0%, var(--accent-strong) 100%);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 30px 24px 26px;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+    display: block;
+    text-align: left;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent);
+  }
+  .card:hover { transform: translateY(-4px); background: var(--card-hover); box-shadow: var(--shadow); }
+  .card-emoji {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    margin-bottom: 16px;
+  }
+  .card-title { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+  .card-desc { font-size: 13.5px; color: var(--text-soft); line-height: 1.5; }
+  .discussion-section { margin-top: 56px; text-align: left; }
+  .discussion-section h2 { font-size: 20px; font-weight: 800; margin-bottom: 16px; text-align: center; }
+  .discussion-tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .discussion-tab {
+    border: 2px solid var(--card-border);
+    background: var(--card-bg);
+    color: var(--text-soft);
+    padding: 9px 20px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .discussion-tab:hover { border-color: #1e8f4e; color: var(--text); }
+  .discussion-tab.active { background: #1e8f4e; border-color: #1e8f4e; color: #ffffff; }
+  .discussion-tab-suggest { border-color: #f5b400; color: #f5b400; }
+  .discussion-tab-suggest:hover { border-color: #f5b400; color: #f5b400; }
+  .discussion-tab-suggest.active { background: #f5b400; border-color: #f5b400; color: #3a2900; }
+  .discussion-placeholder {
+    text-align: center;
+    color: var(--text-soft);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 28px;
+    font-size: 14px;
+  }
+  @media (max-width: 520px) {
+    .stats-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<nav class="hub-nav">
+  <div class="hub-nav-links">
+    <a href="index.html" class="hub-nav-link active">🏠 Главная</a>
+    <a href="quiz/index.html" class="hub-nav-link">🎯 Квизы</a>
+    <a href="tables/index.html" class="hub-nav-link">📊 Таблицы</a>
+    <a href="worldcup/index.html" class="hub-nav-link">🏆 ЧМ-2026</a>
+    <a href="transfers/index.html" class="hub-nav-link">💰 Трансферы</a>
+  </div>
+  <button id="themeToggle" class="theme-toggle-btn" aria-label="Переключить тему" type="button">🌙</button>
+</nav>
+
+<div class="pitch-hero">
+  <h1>⚽ Футбольный хаб</h1>
+  <p>Всё о футболе в одном месте: проверь свои знания в квизах и флешкартах или посмотри актуальные турнирные таблицы топ-20 лиг Европы.</p>
+
+  <div class="home-search">
+    <input type="text" id="homeSearchInput" placeholder="🔍 Искать тему квиза, лигу, сборную или команду ЧМ...">
+    <div class="home-search-results" id="homeSearchResults"></div>
+  </div>
+</div>
+
+<main>
+  <div class="stats-strip">
+    <div class="stat-box"><b>111</b><span>тем квиза</span></div>
+    <div class="stat-box"><b>21</b><span>лига</span></div>
+    <div class="stat-box"><b>48</b><span>команд ЧМ</span></div>
+    <div class="stat-box"><b>38</b><span>трансферов</span></div>
+  </div>
+
+  <div class="cards">
+    <a href="quiz/index.html" class="card" style="--accent:#1e8f4e; --accent-soft:rgba(30,143,78,0.14); --accent-strong:rgba(30,143,78,0.85);">
+      <div class="card-emoji">🎯</div>
+      <div class="card-title">Футбольные квизы</div>
+      <div class="card-desc">111 тем, 555 вопросов и режим флешкарт — от чемпионатов мира до тактики и легендарных игроков.</div>
+    </a>
+    <a href="tables/index.html" class="card" style="--accent:#1560bd; --accent-soft:rgba(21,96,189,0.14); --accent-strong:rgba(21,96,189,0.85);">
+      <div class="card-emoji">📊</div>
+      <div class="card-title">Турнирные таблицы</div>
+      <div class="card-desc">Турнирные таблицы топ-20 национальных лиг Европы по рейтингу ассоциаций УЕФА.</div>
+    </a>
+    <a href="worldcup/index.html" class="card" style="--accent:#d4af37; --accent-soft:rgba(212,175,55,0.18); --accent-strong:rgba(212,175,55,0.9);">
+      <div class="card-emoji">🏆</div>
+      <div class="card-title">Чемпионат мира 2026</div>
+      <div class="card-desc">Группы, результаты матчей, сетка плей-офф и бомбардиры турнира в США, Мексике и Канаде.</div>
+    </a>
+    <a href="transfers/index.html" class="card" style="--accent:#e5484d; --accent-soft:rgba(229,72,77,0.14); --accent-strong:rgba(229,72,77,0.85);">
+      <div class="card-emoji">💰</div>
+      <div class="card-title">Трансферное лето 2026</div>
+      <div class="card-desc">Подтверждённые трансферы этого лета в топ-5 лигах Европы — игрок, клубы, сумма.</div>
+    </a>
+  </div>
+
+  <section class="discussion-section">
+    <h2>💬 Обсуждение</h2>
+    <div class="discussion-tabs" id="discussionTabs">
+      <button class="discussion-tab active" data-term="Ливерпуль">Ливерпуль</button>
+      <button class="discussion-tab" data-term="Барселона">Барселона</button>
+      <button class="discussion-tab" data-term="Реал Мадрид">Реал</button>
+      <button class="discussion-tab" data-term="Арсенал">Арсенал</button>
+      <button class="discussion-tab" data-term="Челси">Челси</button>
+      <button class="discussion-tab" data-term="Манчестер Сити">Ман Сити</button>
+      <button class="discussion-tab" data-term="Манчестер Юнайтед">МЮ</button>
+      <button class="discussion-tab" data-term="Бавария Мюнхен">Бавария</button>
+      <button class="discussion-tab" data-term="Боруссия Дортмунд">Дортмунд</button>
+      <button class="discussion-tab" data-term="Атлетико Мадрид">Атлетико</button>
+      <button class="discussion-tab" data-term="Ювентус">Ювентус</button>
+      <button class="discussion-tab" data-term="Интер">Интер</button>
+      <button class="discussion-tab" data-term="Милан">Милан</button>
+      <button class="discussion-tab" data-term="Чемпионат мира 2026">Чемпионат мира</button>
+      <button class="discussion-tab discussion-tab-suggest" data-term="Пожелания по сайту">💡 Пожелания</button>
+    </div>
+    <div id="giscusContainer"></div>
+  </section>
+</main>
+
+<script src="quiz/topics.js?v=2"></script>
+<script src="tables/leagues-data.js?v=2"></script>
+<script src="worldcup/data.js?v=2"></script>
+<script src="transfers/data.js?v=1"></script>
+<script src="search.js?v=3"></script>
+<script src="giscus.js?v=3"></script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e8f4e"/>
+      <stop offset="100%" stop-color="#0b2545"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="150" fill="#ffffff"/>
+  <g fill="#12141a">
+    <polygon points="256,176 300,208 284,258 228,258 212,208"/>
+    <polygon points="256,176 256,130 296,150 300,208"/>
+    <polygon points="256,176 216,150 212,208"/>
+    <polygon points="228,258 190,300 150,286 160,232 212,208"/>
+    <polygon points="284,258 322,300 362,286 352,232 300,208"/>
+    <polygon points="190,300 220,352 292,352 322,300 284,258 228,258"/>
+    <circle cx="256" cy="176" r="8"/>
+    <circle cx="212" cy="208" r="8"/>
+    <circle cx="300" cy="208" r="8"/>
+    <circle cx="228" cy="258" r="8"/>
+    <circle cx="284" cy="258" r="8"/>
+    <circle cx="190" cy="300" r="8"/>
+    <circle cx="322" cy="300" r="8"/>
+    <circle cx="220" cy="352" r="8"/>
+    <circle cx="292" cy="352" r="8"/>
+  </g>
+</svg>

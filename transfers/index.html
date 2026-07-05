@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Трансферное лето 2026 — подтверждённые трансферы</title>
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#12141a">
+<link rel="stylesheet" href="../nav.css?v=2">
+<link rel="stylesheet" href="styles.css?v=7">
+<script src="../theme.js?v=2"></script>
+<script src="../pwa.js?v=2"></script>
+</head>
+<body>
+
+<nav class="hub-nav">
+  <div class="hub-nav-links">
+    <a href="../index.html" class="hub-nav-link">🏠 Главная</a>
+    <a href="../quiz/index.html" class="hub-nav-link">🎯 Квизы</a>
+    <a href="../tables/index.html" class="hub-nav-link">📊 Таблицы</a>
+    <a href="../worldcup/index.html" class="hub-nav-link">🏆 ЧМ-2026</a>
+    <a href="index.html" class="hub-nav-link active">💰 Трансферы</a>
+  </div>
+  <button id="themeToggle" class="theme-toggle-btn" aria-label="Переключить тему" type="button">🌙</button>
+</nav>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">💰 <span>Трансферное лето 2026</span></div>
+    <div class="updated" id="updatedLabel"></div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Подтверждённые трансферы лета 2026</h1>
+    <p>Реальные завершённые трансферы (не слухи) в топ-5 лигах Европы и не только — с суммами, где они раскрыты. Список не исчерпывающий и будет пополняться.</p>
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 Найти игрока или клуб...">
+  </div>
+
+  <div class="table-wrap">
+    <table class="transfers-table">
+      <thead>
+        <tr>
+          <th class="col-player">Игрок</th>
+          <th class="col-club">Из</th>
+          <th class="col-club">В</th>
+          <th data-sort="feeValue" class="sortable col-fee active">Сумма ▾</th>
+          <th class="col-date">Дата</th>
+        </tr>
+      </thead>
+      <tbody id="transfersBody"></tbody>
+    </table>
+    <p class="no-results" id="noResults" hidden>Ничего не найдено.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>Данные: Wikipedia (списки трансферов и сезонные страницы клубов) · снимок на <span id="updatedFooter"></span> · не в реальном времени</p>
+</footer>
+
+<script src="data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

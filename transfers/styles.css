@@ -1,0 +1,135 @@
+:root {
+  --navy: #0b2545;
+  --navy-dark: #071a33;
+  --blue: #1560bd;
+  --gold: #f5b400;
+  --green: #1e8f4e;
+  --on-accent: #ffffff;
+  --ink: #14213d;
+  --ink-soft: #5b6b82;
+  --line: #dfe6ee;
+  --card: linear-gradient(160deg, #ffffff 0%, #1565d8 100%);
+  --shadow: 0 8px 24px rgba(11, 37, 69, 0.1);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(180deg, #f4f8fc 0%, #eaf1fa 100%);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.site-header {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 40px, transparent 40px, transparent 80px),
+    linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+  color: var(--on-accent);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.site-header::before, .site-header::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 72px;
+  height: 72px;
+  background: url("../ball-outline.svg") center / contain no-repeat;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.site-header::before { left: 20px; }
+.site-header::after { right: 20px; }
+.header-inner {
+  max-width: 1000px; margin: 0 auto; padding: 16px 24px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.logo { font-size: 20px; font-weight: 800; }
+.logo span { margin-left: 4px; }
+.updated { font-size: 13px; opacity: 0.85; }
+
+main { max-width: 1000px; margin: 0 auto; padding: 28px 24px 60px; }
+
+.hero { text-align: center; margin-bottom: 24px; }
+.hero h1 { font-size: clamp(20px, 3.5vw, 30px); margin: 0 0 10px; font-weight: 800; }
+.hero p {
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 380px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  font-size: 14px;
+  outline: none;
+  background: var(--card);
+}
+.search-input:focus { border-color: var(--blue); }
+
+.table-wrap {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+.transfers-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.transfers-table thead th {
+  background: var(--navy); color: var(--on-accent); text-align: left;
+  padding: 12px 14px; font-weight: 700; font-size: 12px; white-space: nowrap; cursor: default;
+}
+.transfers-table thead th.sortable { cursor: pointer; }
+.transfers-table thead th.sortable:hover { background: var(--navy-dark); }
+.transfers-table thead th.active::after { content: ' ▾'; font-size: 11px; }
+.transfers-table thead th.col-fee, .transfers-table td.col-fee { text-align: right; }
+
+.transfers-table tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line); }
+.transfers-table tbody tr:last-child td { border-bottom: none; }
+.transfers-table tbody tr:hover td { background: #f4f8fc; }
+
+.transfers-table td.col-player { font-weight: 700; }
+.transfers-table td.col-fee { font-weight: 800; color: var(--navy); white-space: nowrap; }
+.transfers-table td.col-fee.free { color: var(--ink-soft); font-weight: 600; }
+.league-tag {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--blue);
+  background: rgba(21, 96, 189, 0.08);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.no-results { text-align: center; color: var(--ink-soft); padding: 30px; }
+
+.site-footer { text-align: center; color: var(--ink-soft); font-size: 12px; padding: 20px; }
+
+/* ===== Dark mode ===== */
+html[data-theme="dark"] {
+  --card: linear-gradient(160deg, #2f7fe0 0%, #050a14 100%);
+  --ink: #e7ecf5;
+  --ink-soft: #8ea0bb;
+  --line: #263449;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+html[data-theme="dark"] body { background: linear-gradient(180deg, #0a0f18 0%, #101826 100%); }
+html[data-theme="dark"] .transfers-table tbody tr:hover td { background: #1c2739; }
+html[data-theme="dark"] .league-tag { background: rgba(21, 96, 189, 0.18); }
+
+@media (max-width: 640px) {
+  .transfers-table { font-size: 12.5px; }
+  .transfers-table td, .transfers-table th { padding: 9px 10px; }
+}
